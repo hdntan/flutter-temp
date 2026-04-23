@@ -1,0 +1,585 @@
+================================================================================
+FLUTTER APP TEMPLATE - COMPREHENSIVE TEST REPORT
+================================================================================
+
+PROJECT: Flutter App Template
+WORK CONTEXT: /Users/hodung/work/thu-nghiem/project-setup/flutter-app-template
+REPORT DATE: 2026-04-23
+EXECUTION TIME: ~7 seconds
+
+================================================================================
+EXECUTIVE SUMMARY
+================================================================================
+
+Status: PASSING WITH COVERAGE GAPS
+
+Test Results:      ✓ 35/35 tests PASSED (100% success rate)
+Overall Coverage:  ✗ 33.2% (434/1,306 lines) - Target: ≥70%
+Build Status:      ✓ SUCCESS (no compilation errors)
+Code Analysis:     ⚠ 7 WARNINGS (minor style issues, no blockers)
+
+================================================================================
+DETAILED TEST RESULTS
+================================================================================
+
+TOTAL TESTS: 35
+
+By Category:
+  Unit Tests (Domain/Data):        20 passed
+  State Management (Notifier):      4 passed
+  Widget Tests (UI/Presentation):   11 passed
+
+By Feature:
+  Auth Feature:                      11 tests ✓
+  Home Feature:                      11 tests ✓
+  Player Feature:                    6 tests ✓
+  Settings Feature:                  4 tests ✓
+  Profile Feature:                   1 test ✓
+  Widget (General):                  2 tests ✓
+
+Key Test Scenarios Covered:
+  ✓ Authentication (login, token management, state initialization)
+  ✓ Content retrieval (series list, series detail, episode search)
+  ✓ State management (auth notifier, content notifier state transitions)
+  ✓ UI validation (form fields, validation errors, submission)
+  ✓ Error handling (wrong credentials, empty search results)
+  ✓ Edge cases (missing tokens, no media playback, empty content)
+
+================================================================================
+CODE COVERAGE BREAKDOWN
+================================================================================
+
+OVERALL: 33.2% (434 / 1,306 lines)
+
+BY MODULE:
+
+Core (Infrastructure):               23.3%  (83/356 lines)   [BELOW TARGET]
+  - Generated providers:             80%+ (locale, notifications, theme)
+  - Network layer:                   0%  (interceptors, dio_client)
+  - Services:                         0%  (storage, audio, video)
+  - Configuration:                  38.5% (app_config)
+
+Features (Domain/Data/Presentation): 36.9% (351/950 lines)  [BELOW TARGET]
+  - Auth Feature:                   36.1% (142/393)
+  - Home Feature:                   33.7% (116/344)
+  - Player Feature:                 33.1% (56/169)
+  - Settings Feature:               82.1% (32/39)   ✓ MEETS TARGET
+  - Profile Feature:               100.0% (5/5)    ✓ MEETS TARGET
+
+HIGHLY COVERED FILES (≥80%):
+  ✓ settings_page.dart              100.0%
+  ✓ login_usecase.dart              100.0%
+  ✓ logout_usecase.dart             100.0%
+  ✓ mock_content_datasource.dart    100.0%
+  ✓ media_state.dart                100.0%
+  ✓ update_profile_usecase.dart     100.0%
+  ✓ login_form.dart                 96.7%
+  ✓ auth_text_field.dart            90.0%
+  ✓ locale_notifier.g.dart          80.0%
+  ✓ notifications_notifier.g.dart   80.0%
+  ✓ theme_notifier.g.dart           80.0%
+  ✓ audio_mini_player.dart          81.6%
+  ✓ notifications_tile.dart         80.0%
+  ✓ theme_selector.dart             81.8%
+  ✓ episode_dto.dart                84.6%
+  ✓ content_repository_impl.dart    75.0%
+
+UNCOVERED CRITICAL FILES (0% coverage):
+  Network/HTTP:
+    ✗ auth_interceptor.dart         0% (48 lines - HTTP auth header injection)
+    ✗ dio_client.dart               0% (7 lines - Network client setup)
+    ✗ logging_interceptor.dart      0% (12 lines - Request/response logging)
+
+  Storage/Services:
+    ✗ secure_storage_service.dart   0% (13 lines - Token encryption storage)
+    ✗ audio_handler.dart            0% (37 lines - Audio playback control)
+    ✗ audio_media_service.dart      0% (27 lines - Audio streaming)
+    ✗ video_media_service.dart      0% (30 lines - Video streaming)
+    ✗ media_service_factory.dart    0% (7 lines - Service instantiation)
+    ✗ isar_service.dart             0% (2 lines - Local database)
+
+  Feature Usecases:
+    ✗ register_usecase.dart         0% (9 lines - User registration)
+    ✗ forgot_password_usecase.dart  0% (5 lines - Password recovery)
+    ✗ get_series_list_usecase.dart  0% (2 lines - Series list retrieval)
+    ✗ get_series_detail_usecase.dart 0% (2 lines - Series detail retrieval)
+    ✗ get_episodes_usecase.dart     0% (3 lines - Episode list retrieval)
+    ✗ refresh_content_usecase.dart  0% (2 lines - Content refresh)
+
+  State Management:
+    ✗ media_notifier.dart           0% (50 lines - Playback state management)
+    ✗ video_mini_player.dart        0% (23 lines - Video player widget)
+
+PARTIALLY COVERED (20-70%):
+  ⚠ content_notifier.dart           27.6% (incomplete state transitions)
+  ⚠ auth_repository_impl.dart       30.2% (login path tested, others not)
+  ⚠ auth_notifier.dart              43.9% (basic flow, edge cases missing)
+  ⚠ mini_player_widget.dart         47.6% (basic rendering, interactions limited)
+  ⚠ series_dto.dart                 69.2% (basic deserialization)
+
+================================================================================
+BUILD & COMPILATION STATUS
+================================================================================
+
+Build Compilation:  ✓ SUCCESS
+  - No Dart syntax errors
+  - All dependencies resolved
+  - build_runner output processed correctly
+  - Test fixtures loaded successfully
+
+Code Analysis:      ⚠ 7 WARNINGS (non-critical)
+
+  Unused Imports (2):
+    - integration_test/auth_flow_test.dart: unused 'package:flutter/material.dart'
+    - test/features/auth/presentation/widgets/login_form_widget_test.dart:
+      unused 'package:easy_localization/easy_localization.dart'
+
+  Style/Performance (5):
+    - test/features/home/presentation/providers/search_notifier_test.dart:
+      '_makeOverrides' should not start with underscore
+    - test/features/player/presentation/widgets/mini_player_widget_test.dart:
+      prefer const constructors
+    - test/helpers/test_data.dart: 3 instances of use const declarations
+
+Impact: NONE - All warnings are informational, not functional issues
+
+================================================================================
+TEST QUALITY ASSESSMENT
+================================================================================
+
+STRENGTHS:
+
+  ✓ No flaky tests - 100% consistent pass rate
+  ✓ Comprehensive authentication testing
+    - Login success/failure scenarios
+    - Token persistence validation
+    - State initialization with/without credentials
+    - Form validation and submission
+
+  ✓ Strong repository testing
+    - Content repository with refresh, search, detail operations
+    - Mock datasources properly isolated
+    - Stream emission verified
+
+  ✓ Good widget test coverage
+    - LoginForm: validation, submission, error display
+    - SettingsPage: theme/notification options
+    - MiniPlayer: conditional rendering, active state
+
+  ✓ Proper test infrastructure
+    - TestContainer setup with Riverpod isolation
+    - Mock implementations (auth_datasource, content_datasource)
+    - Reusable test data in test_data.dart
+    - Test helpers properly organized
+
+  ✓ Edge case validation
+    - Empty search results
+    - Invalid credentials
+    - Missing tokens
+    - No media playback
+
+WEAKNESSES:
+
+  ✗ Critical infrastructure untested
+    - Network interceptors (auth, logging) - 0% coverage
+    - Secure token storage - 0% coverage
+    - Media service implementations - 0% coverage
+
+  ✗ Alternative authentication flows missing
+    - User registration not tested
+    - Password recovery not tested
+    - Account recovery flows not covered
+
+  ✗ Media playback undercovered
+    - media_notifier (playback state) - 0%
+    - video_mini_player - 0%
+    - Audio/video service handlers - 0%
+
+  ✗ Content management gaps
+    - Series list retrieval - 0%
+    - Series detail fetching - 0%
+    - Content refresh/sync - 0%
+
+  ✗ Generated file deserialization
+    - DTO .g.dart files mostly untested
+    - API contract validation missing
+    - JSON serialization edge cases not covered
+
+TEST ISOLATION:
+  ✓ No shared test state
+  ✓ Proper teardown/cleanup
+  ✓ Independent test execution
+  ✓ Mock providers isolated with TestContainer
+
+DETERMINISM:
+  ✓ All tests consistently pass
+  ✓ No timing-dependent assertions
+  ✓ Proper async/await handling
+  ✓ No external service dependencies
+
+================================================================================
+COVERAGE ANALYSIS BY ARCHITECTURE LAYER
+================================================================================
+
+PRESENTATION LAYER (UI/Pages/Widgets):
+  Coverage: ~65% (estimated)
+  
+  Well Tested:
+    ✓ LoginForm (96.7%) - fields, validation, submission
+    ✓ SettingsPage (100%) - theme and notification options
+    ✓ AuthTextField (90%) - input handling
+    ✓ MiniPlayer UI (81.6%) - conditional rendering
+
+  Gaps:
+    ✗ VideoMiniPlayer (0%) - video playback UI
+    ✗ ContentNotifier UI binding - partial coverage
+    ✗ Navigation/routing tests - missing
+
+DOMAIN LAYER (Business Logic/Usecases):
+  Coverage: ~45% (estimated)
+  
+  Well Tested:
+    ✓ LoginUseCase (100%) - both success/failure paths
+    ✓ LogoutUseCase (100%)
+    ✓ UpdateProfileUseCase (100%)
+    ✓ SearchEpisodesUsecase (100%)
+
+  Gaps:
+    ✗ GetSeriesListUsecase (0%)
+    ✗ GetSeriesDetailUsecase (0%)
+    ✗ GetEpisodesUsecase (0%)
+    ✗ RefreshContentUsecase (0%)
+    ✗ RegisterUsecase (0%)
+    ✗ ForgotPasswordUsecase (0%)
+    ✗ MediaPlaybackUsecase (missing entirely)
+
+DATA LAYER (Repositories/Datasources):
+  Coverage: ~40% (estimated)
+  
+  Well Tested:
+    ✓ AuthRepositoryImpl (30.2%) - login path covered
+    ✓ MockAuthDataSource (34.8%) - mock data generation
+    ✓ MockContentDataSource (100%) - mock implementation
+    ✓ ContentRepositoryImpl (75%) - refresh and search
+
+  Gaps:
+    ✗ RemoteAuthDataSource (0%) - real API client
+    ✗ RemoteContentDataSource (0%) - real API client
+    ✗ DTO deserialization (0%) - JSON parsing
+    ✗ Error mapping (partial)
+
+INFRASTRUCTURE LAYER (Services/Network):
+  Coverage: ~5% (estimated)
+  
+  Status: CRITICALLY UNDERCOVERED
+  
+  Tested:
+    ✓ PrefsService (23.5%) - partial token ops
+    ✓ Generated notifiers (80%) - code generation works
+  
+  Completely Untested:
+    ✗ DioClient (0%) - HTTP client configuration
+    ✗ AuthInterceptor (0%) - token header injection
+    ✗ LoggingInterceptor (0%) - request logging
+    ✗ SecureStorageService (0%) - encrypted storage
+    ✗ AudioMediaService (0%) - audio playback
+    ✗ VideoMediaService (0%) - video playback
+    ✗ AudioHandler (0%) - playback control
+    ✗ MediaServiceFactory (0%) - service creation
+
+================================================================================
+CRITICAL ISSUES & BLOCKERS
+================================================================================
+
+ISSUE 1: Core Infrastructure Not Tested
+  Severity: HIGH
+  Impact: Authentication and storage mechanisms are untested
+  Location: Core module (23.3% coverage)
+  Affected: auth_interceptor.dart, secure_storage_service.dart
+  
+  Risk: Token injection, storage encryption, session management bugs could
+        reach production undetected
+
+ISSUE 2: Media Playback Entirely Uncovered
+  Severity: HIGH
+  Impact: Audio/video features untested and risky
+  Location: Player feature, services
+  Affected: media_notifier.dart, audio/video services
+  
+  Risk: Playback failures, state management bugs, edge cases not caught
+
+ISSUE 3: Content Retrieval Usecases Missing
+  Severity: MEDIUM
+  Impact: Series/episode fetching not validated
+  Location: Home feature domain layer
+  Affected: get_series_list, get_series_detail, refresh_content
+  
+  Risk: Pagination, filtering, error handling not verified
+
+ISSUE 4: Alternative Auth Flows Not Tested
+  Severity: MEDIUM
+  Impact: Registration and password recovery untested
+  Location: Auth feature domain/data
+  Affected: register_usecase, forgot_password_usecase
+  
+  Risk: New user onboarding may have validation/error handling issues
+
+ISSUE 5: DTO Serialization Not Validated
+  Severity: MEDIUM
+  Impact: API response parsing may have hidden bugs
+  Location: Data layer, generated *_dto.g.dart files
+  Affected: JSON deserialization, nullable field handling
+  
+  Risk: API contract changes, null handling, enum serialization bugs
+
+================================================================================
+ACTIONABLE RECOMMENDATIONS
+================================================================================
+
+PHASE 1: CRITICAL FIXES (Weeks 1-2)
+
+1. Network Infrastructure Tests
+   Files to Create:
+     • tests/core/network/interceptors/auth_interceptor_test.dart
+     • tests/core/network/dio_client_test.dart
+     • tests/core/network/logging_interceptor_test.dart
+   
+   Test Cases:
+     - Token injection on requests
+     - Unauthorized response handling (401)
+     - Request/response logging
+     - Timeout handling
+     - Network error propagation
+   
+   Target Coverage: 80%+
+
+2. Secure Storage Tests
+   Files to Create:
+     • tests/core/services/secure_storage_service_test.dart
+     • tests/core/services/prefs_service_test.dart
+   
+   Test Cases:
+     - Save/load tokens
+     - Delete credentials
+     - Encryption verification
+     - Storage unavailability handling
+     - Migration/corruption recovery
+   
+   Target Coverage: 80%+
+
+3. Media Playback Tests
+   Files to Create:
+     • tests/features/player/presentation/providers/media_notifier_test.dart
+     • tests/features/player/presentation/widgets/video_mini_player_test.dart
+   
+   Test Cases:
+     - Play/pause/stop state transitions
+     - Seek position updates
+     - Error state handling
+     - Duration/progress tracking
+     - Audio/video switching
+   
+   Target Coverage: 80%+
+
+PHASE 2: HIGH PRIORITY (Weeks 3-4)
+
+4. Content Management Usecases
+   Files to Create:
+     • tests/features/home/domain/usecases/get_series_list_usecase_test.dart
+     • tests/features/home/domain/usecases/get_series_detail_usecase_test.dart
+     • tests/features/home/domain/usecases/refresh_content_usecase_test.dart
+   
+   Test Cases:
+     - Series list pagination
+     - Detail loading by ID
+     - Content refresh/sync
+     - Error handling
+     - Caching behavior
+   
+   Target Coverage: 80%+
+
+5. Alternative Auth Flows
+   Files to Create:
+     • tests/features/auth/domain/usecases/register_usecase_test.dart
+     • tests/features/auth/domain/usecases/forgot_password_usecase_test.dart
+   
+   Test Cases:
+     - Email validation
+     - Password strength validation
+     - Registration success/failure
+     - Password reset confirmation
+     - Email verification
+   
+   Target Coverage: 80%+
+
+6. DTO Serialization Tests
+   Files to Create:
+     • tests/core/models/dtos/user_model_serialization_test.dart
+     • tests/core/models/dtos/series_dto_serialization_test.dart
+     • tests/core/models/dtos/episode_dto_serialization_test.dart
+   
+   Test Cases:
+     - Valid JSON deserialization
+     - Nullable field handling
+     - Enum serialization
+     - Date/time parsing
+     - Type mismatch error handling
+   
+   Target Coverage: 85%+
+
+PHASE 3: MEDIUM PRIORITY (Weeks 5-6)
+
+7. Service Layer Tests
+   Files to Create:
+     • tests/core/services/media_service_factory_test.dart
+     • tests/core/services/audio_media_service_test.dart
+     • tests/core/services/video_media_service_test.dart
+   
+   Target Coverage: 70%+
+
+8. Enhanced Notifier Tests
+   Extend:
+     • tests/features/home/presentation/providers/content_notifier_test.dart
+     • tests/features/auth/presentation/providers/auth_notifier_test.dart
+   
+   Add: Error state recovery, edge cases, state transitions
+   Target Coverage: 80%+
+
+IMPLEMENTATION CHECKLIST:
+
+Phase 1:
+  [ ] Create auth_interceptor_test.dart (token header injection)
+  [ ] Create dio_client_test.dart (client configuration)
+  [ ] Create logging_interceptor_test.dart (request logging)
+  [ ] Create secure_storage_service_test.dart (token storage)
+  [ ] Extend prefs_service_test.dart (shared preferences)
+  [ ] Create media_notifier_test.dart (playback state)
+  [ ] Create video_mini_player_test.dart (video widget)
+
+Phase 2:
+  [ ] Create get_series_list_usecase_test.dart
+  [ ] Create get_series_detail_usecase_test.dart
+  [ ] Create refresh_content_usecase_test.dart
+  [ ] Create register_usecase_test.dart
+  [ ] Create forgot_password_usecase_test.dart
+  [ ] Create DTO serialization tests (user, series, episode)
+
+Phase 3:
+  [ ] Create media_service_factory_test.dart
+  [ ] Create audio_media_service_test.dart
+  [ ] Create video_media_service_test.dart
+  [ ] Enhance content_notifier_test.dart
+  [ ] Enhance auth_notifier_test.dart
+  [ ] Review and fix any generated .g.dart test coverage
+
+IMMEDIATE CODE FIXES:
+
+1. Remove unused imports:
+   - integration_test/auth_flow_test.dart: remove 'package:flutter/material.dart'
+   - test/features/auth/presentation/widgets/login_form_widget_test.dart:
+     remove 'package:easy_localization/easy_localization.dart'
+
+2. Apply const constructors:
+   - test/features/player/presentation/widgets/mini_player_widget_test.dart:51
+   - test/helpers/test_data.dart (3 instances)
+
+3. Fix naming:
+   - test/features/home/presentation/providers/search_notifier_test.dart:
+     Rename '_makeOverrides' to 'makeOverrides'
+
+================================================================================
+SUCCESS CRITERIA FOR CLOSURE
+================================================================================
+
+Phase 1 Completion:
+  - Core coverage: ≥50% (currently 23.3%)
+  - Critical infrastructure tested: ≥80%
+  - Media playback tests added
+  - All 35 existing tests still passing
+
+Phase 2 Completion:
+  - Features coverage: ≥60% (currently 36.9%)
+  - All usecases have ≥80% coverage
+  - DTO serialization tested
+  - Overall coverage: ≥45%
+
+Final Target:
+  - Core coverage: ≥70% ✓ (CRITICAL)
+  - Features coverage: ≥70% ✓ (CRITICAL)
+  - Overall coverage: ≥70% ✓ (IDEAL)
+  - All tests passing: 100% ✓
+  - No code analysis warnings related to test quality ✓
+
+================================================================================
+UNRESOLVED QUESTIONS
+================================================================================
+
+1. Should .g.dart generated files (from build_runner) be tested, or is
+   coverage assumed based on source file testing?
+
+2. Should network tests mock Dio entirely or use real HTTP clients with
+   mock server?
+
+3. Are video/audio services critical for MVP phase, or deferred to future?
+
+4. Should secure_storage_service tests use the real flutter_secure_storage
+   plugin or mock it?
+
+5. Are performance benchmarks expected for media playback tests?
+
+6. What is the minimum acceptable coverage for generated API client files
+   (auth_remote_datasource.g.dart, content_remote_datasource.g.dart)?
+
+7. Should integration tests simulate real API responses, or unit test
+   with mocked HTTP?
+
+================================================================================
+CONCLUSION
+================================================================================
+
+TEST STATUS: PASSING ✓
+
+  35/35 tests passed (100% success rate)
+  All tests deterministic and properly isolated
+  No compilation errors or blockers
+  Build process successful
+
+COVERAGE STATUS: INADEQUATE ✗
+
+  Overall: 33.2% (target: 70%)
+  Core infrastructure: 23.3% (target: 70%)
+  Features: 36.9% (target: 70%)
+  Critical gaps in network, storage, media, and alternative auth flows
+
+QUALITY ASSESSMENT: SOLID FOUNDATION WITH SIGNIFICANT GAPS
+
+  Strengths:
+    - 100% pass rate on authentication core flow
+    - Strong widget testing foundation
+    - Good mock infrastructure
+    - Proper test isolation
+
+  Weaknesses:
+    - Network layer untested
+    - Media playback untested
+    - Alternative auth flows missing
+    - Many usecases uncovered
+
+NEXT STEPS (PRIORITIZED):
+
+  1. Implement network infrastructure tests (auth_interceptor, dio_client)
+  2. Add secure storage service tests
+  3. Create media playback (media_notifier, video_mini_player) tests
+  4. Expand content management usecases testing
+  5. Test alternative authentication flows
+  6. Validate DTO serialization
+
+Estimated effort to reach 70% coverage: 4-6 weeks with focused implementation
+on 3-5 engineers per phase.
+
+================================================================================
+
+Report Generated: 2026-04-23
+Framework: Flutter 3.41.7 + Dart 3.10.0+
+State Management: Riverpod 3.x
+Test Runner: flutter test --coverage

@@ -1,0 +1,68 @@
+{
+  "app_name": "App Name",
+  "common": {
+    "loading": "Loading...",
+    "error": "Something went wrong",
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "save": "Save",
+    "done": "Done"
+  },
+  "auth": {
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout",
+    "email": "Email",
+    "password": "Password",
+    "name": "Full Name",
+    "forgot_password": "Forgot Password?",
+    "no_account": "Don't have an account?",
+    "have_account": "Already have an account?",
+    "send_reset": "Send Reset Link"
+  },
+  "onboarding": {
+    "skip": "Skip",
+    "next": "Next",
+    "get_started": "Get Started",
+    "slide1_title": "Welcome",
+    "slide1_subtitle": "Discover amazing content",
+    "slide2_title": "Listen & Watch",
+    "slide2_subtitle": "Audio and video in one place",
+    "slide3_title": "Stay Updated",
+    "slide3_subtitle": "Never miss new releases"
+  },
+  "home": {
+    "title": "Home",
+    "search_hint": "Search episodes...",
+    "no_content": "No content available",
+    "pull_to_refresh": "Pull to refresh"
+  },
+  "player": {
+    "close": "Close player",
+    "seek_forward": "Seek forward",
+    "seek_back": "Seek back"
+  },
+  "profile": {
+    "title": "Profile",
+    "edit": "Edit Profile",
+    "display_name": "Display Name",
+    "bio": "Bio",
+    "change_avatar": "Change Avatar",
+    "camera": "Camera",
+    "gallery": "Gallery",
+    "remove": "Remove"
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "theme": "Theme",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "theme_system": "System",
+    "language": "Language",
+    "notifications": "Notifications",
+    "enable_notifications": "Enable notifications",
+    "about": "About",
+    "version": "Version"
+  }
+}

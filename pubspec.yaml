@@ -1,0 +1,79 @@
+name: flutter_app_template
+description: Production-ready Flutter template with Clean Architecture, Riverpod, and Hybrid Media Player.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management
+  flutter_riverpod: ^3.0.0
+  riverpod_annotation: ^3.0.0
+
+  # Navigation
+  go_router: ^14.6.3
+
+  # Network
+  dio: ^5.7.0
+  retrofit: ^4.4.1
+  pretty_dio_logger: ^1.4.0
+
+  # Models + serialization
+  freezed_annotation: ^3.0.0
+  json_annotation: ^4.9.0
+
+  # Local storage
+  # isar: ^3.1.0+1  # removed: isar_flutter_libs has AGP namespace issue with newer Gradle
+  # isar_flutter_libs: ^3.1.0+1
+  shared_preferences: ^2.3.3
+  flutter_secure_storage: ^9.2.2
+  path_provider: ^2.1.4
+
+  # Media
+  just_audio: ^0.9.43
+  audio_service: ^0.18.17
+  video_player: ^2.9.2
+  chewie: ^1.8.5
+  cached_network_image: ^3.4.1
+
+  # Firebase
+  firebase_core: ^3.8.1
+  firebase_auth: ^5.3.3
+  firebase_messaging: ^15.1.4
+  firebase_analytics: ^11.3.4
+  firebase_crashlytics: ^4.1.4
+
+  # Localization
+  easy_localization: ^3.0.7+1
+
+  # Utilities
+  image_picker: ^1.1.2
+  collection: ^1.18.0
+  intl: ^0.20.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  build_runner: ^2.4.13
+  riverpod_generator: ^3.0.0
+  freezed: ^3.0.0
+  json_serializable: ^6.8.0
+  retrofit_generator: ^10.0.1
+  # isar_generator: ^3.1.0+1  # incompatible with riverpod_generator ^3.0.0 (source_gen conflict)
+  mocktail: ^1.0.4
+  integration_test:
+    sdk: flutter
+  # riverpod_test: ^0.1.9  # re-enable once test infrastructure phase is set up
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/onboarding/
+    - assets/translations/

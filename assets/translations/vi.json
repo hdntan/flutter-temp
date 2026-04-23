@@ -1,0 +1,68 @@
+{
+  "app_name": "Tên App",
+  "common": {
+    "loading": "Đang tải...",
+    "error": "Có lỗi xảy ra",
+    "retry": "Thử lại",
+    "cancel": "Hủy",
+    "save": "Lưu",
+    "done": "Xong"
+  },
+  "auth": {
+    "login": "Đăng nhập",
+    "register": "Đăng ký",
+    "logout": "Đăng xuất",
+    "email": "Email",
+    "password": "Mật khẩu",
+    "name": "Họ và tên",
+    "forgot_password": "Quên mật khẩu?",
+    "no_account": "Chưa có tài khoản?",
+    "have_account": "Đã có tài khoản?",
+    "send_reset": "Gửi link đặt lại"
+  },
+  "onboarding": {
+    "skip": "Bỏ qua",
+    "next": "Tiếp theo",
+    "get_started": "Bắt đầu",
+    "slide1_title": "Chào mừng",
+    "slide1_subtitle": "Khám phá nội dung tuyệt vời",
+    "slide2_title": "Nghe & Xem",
+    "slide2_subtitle": "Âm thanh và video trong một nơi",
+    "slide3_title": "Cập nhật liên tục",
+    "slide3_subtitle": "Không bỏ lỡ nội dung mới"
+  },
+  "home": {
+    "title": "Trang chủ",
+    "search_hint": "Tìm kiếm tập...",
+    "no_content": "Không có nội dung",
+    "pull_to_refresh": "Kéo để làm mới"
+  },
+  "player": {
+    "close": "Đóng player",
+    "seek_forward": "Tua tới",
+    "seek_back": "Tua lại"
+  },
+  "profile": {
+    "title": "Hồ sơ",
+    "edit": "Chỉnh sửa hồ sơ",
+    "display_name": "Tên hiển thị",
+    "bio": "Giới thiệu",
+    "change_avatar": "Thay ảnh đại diện",
+    "camera": "Máy ảnh",
+    "gallery": "Thư viện",
+    "remove": "Xóa"
+  },
+  "settings": {
+    "title": "Cài đặt",
+    "appearance": "Giao diện",
+    "theme": "Chủ đề",
+    "theme_light": "Sáng",
+    "theme_dark": "Tối",
+    "theme_system": "Hệ thống",
+    "language": "Ngôn ngữ",
+    "notifications": "Thông báo",
+    "enable_notifications": "Bật thông báo",
+    "about": "Giới thiệu",
+    "version": "Phiên bản"
+  }
+}
